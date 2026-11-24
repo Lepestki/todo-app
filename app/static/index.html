@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo App</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📝 Мои задачи</h1>
+      <div class="user-box">
+        <div id="user-badge" style="display: none;"></div>
+        <a href="/auth/login" id="login-btn" class="btn" style="display: none;">Войти</a>
+        <a href="/auth/register" id="register-btn" class="btn btn-filled" style="display: none;">Регистрация</a>
+        <a href="/auth/logout" id="logout-btn" class="btn" style="display: none;">Выйти</a>
+      </div>
+    </header>
+
+    <div id="guest-banner" class="guest-banner" hidden>
+      Вы в гостевом режиме: задачи сохраняются в этом браузере.
+      <a href="/auth/register">Зарегистрируйтесь</a> или <a href="/auth/login">войдите</a>,
+      чтобы не потерять их — задачи гостя перейдут в ваш аккаунт.
+    </div>
+
+    <form id="create-form">
+      <input id="title" placeholder="Название задачи" required maxlength="255" />
+      <input id="description" placeholder="Описание (необязательно)" maxlength="1000" />
+      <select id="priority" title="Срочность">
+        <option value="low">Не срочно</option>
+        <option value="normal" selected>Обычная</option>
+        <option value="high">Срочно</option>
+      </select>
+      <button type="submit">Добавить</button>
+    </form>
+
+    <div class="filters" id="status-filters">
+      <button data-status="all" class="active">Все</button>
+      <button data-status="todo">Активные</button>
+      <button data-status="done">Выполненные</button>
+    </div>
+
+    <div class="filters" id="priority-filters">
+      <button data-priority="all" class="active">Любая срочность</button>
+      <button data-priority="high">🔴 Срочно</button>
+      <button data-priority="normal">🟡 Обычная</button>
+      <button data-priority="low">🟢 Не срочно</button>
+    </div>
+
+    <ul id="todo-list"></ul>
+    <p id="empty-msg" class="empty" hidden>Список пуст</p>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# секреты и окружение
+.env
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# настройки PyCharm
+.idea/
